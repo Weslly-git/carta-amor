@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta de Amor</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle, #ffd1dc, #ff9a9e);
+  overflow: hidden;
+  font-family: 'Georgia', serif;
+}
+
+/* Carta */
+.carta {
+  width: 220px;
+  height: 160px;
+  background: #fff;
+  border-radius: 12px;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.carta::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff6b81, #ff9a9e);
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+}
+
+.sello {
+  width: 40px;
+  height: 40px;
+  background: #ff4d6d;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+/* Inflarse */
+.inflar {
+  animation: inflar 1.5s ease forwards;
+}
+
+@keyframes inflar {
+  0% { transform: scale(1); }
+  60% { transform: scale(1.6); }
+  100% { transform: scale(0); }
+}
+
+/* Texto "te amo" volando */
+.te-amo {
+  position: absolute;
+  font-size: 20px;
+  color: #ff2d55;
+  font-weight: bold;
+  animation: volar 2.5s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes volar {
+  0% {
+    transform: translate(0,0) scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x), var(--y)) scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* Mensaje final */
+.mensaje {
+  position: absolute;
+  font-size: 18px;
+  color: #fff;
+  text-align: center;
+  max-width: 80%;
+  line-height: 1.5;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+.mostrar {
+  opacity: 1;
+  transform: scale(1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="carta" id="carta">
+  <div class="sello"></div>
+</div>
+
+<div class="mensaje" id="mensaje">
+  te amo mi princesa, te pido que nos amemos mucho, y que jamás nos dejemos.
+  Sé que tenés algunas dudas, pero dejame decirte que solo te amo a ti.
+  No me importa nadie más, solo quiero que seas mi único amor.
+  De verdad te pido de corazón que jamás me abandones.
+  Quiero ser el único que te gusta y el único que amás.
+  Me encantas demasiado y quiero ser el hombre que te haga feliz,
+  tu apoyo, tu refugio.
+  Gracias por todo amor, gracias de verdad, sos la niña que me encanta
+  tanto, solo quiero estar contigo amor, poder abrazarte y besarte, no 
+  pongas excusa no pongas "pero"por que yo te amo y dejame decirte quiero
+  aunque vos no confies yo si, voy hacer de todo para que mires que amo a mi
+  niniña bella mi cachetona bella prechocha, yo te amo amor, ay dios soy bien chillon 
+  te amoooo, y te amare el resto de tu vida, asi que dejame serte ese unico hombre que ame
+  y no tengas duda, no quiero verte poniendo limite, por que de verdad me enecantas, no quiero 
+  que me hables seco, solo con amor ganas matarnos a besho, ay dios me encantas demasiado .
+  <br><br>
+  <strong>TE AMOOOOOOOOOOO 💖</strong>
+</div>
+
+<script>
+const carta = document.getElementById("carta");
+const mensaje = document.getElementById("mensaje");
+
+carta.addEventListener("click", () => {
+  carta.classList.add("inflar");
+
+  setTimeout(() => {
+    for (let i = 0; i < 30; i++) {
+      crearTeAmo();
+    }
+    mensaje.classList.add("mostrar");
+  }, 900);
+});
+
+function crearTeAmo() {
+  const texto = document.createElement("div");
+  texto.className = "te-amo";
+  texto.innerText = "te amo";
+
+  const x = (Math.random() - 0.5) * 600 + "px";
+  const y = (Math.random() - 0.5) * 600 + "px";
+
+  texto.style.setProperty("--x", x);
+  texto.style.setProperty("--y", y);
+
+  texto.style.left = "50%";
+  texto.style.top = "50%";
+
+  document.body.appendChild(texto);
+
+  setTimeout(() => {
+    texto.remove();
+  }, 2500);
+}
+</script>
+
+</body>
+</html>
